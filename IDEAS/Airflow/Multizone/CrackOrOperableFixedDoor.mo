@@ -92,6 +92,11 @@ model CrackOrOperableFixedDoor
  Modelica.Blocks.Interfaces.RealInput y(min=0, max=1, unit="1") if useDoorModel and use_y
  "Opening signal, 0=closed, 1=open"
   annotation (Placement(transformation(extent={{-120,-10},{-100,10}}), iconTransformation(extent={{-120,-10},{-100,10}})));
+ Modelica.Blocks.Interfaces.RealOutput mAB_flow(final quantity="MassFlowRate", final unit="kg/s") = noEvent(max(m1_flow, 0) + max(-m2_flow, 0))
+ "Mass flow rate from side A (port_a1, port_b2) to side B (port_b1, port_a2), sum over both flow paths; for an outer surface this is the flow from outdoors to indoors"
+  annotation (Placement(transformation(extent={{100,-10},{120,10}}), iconTransformation(extent={{100,-10},{120,10}})));
+ Modelica.Units.SI.MassFlowRate mBA_flow = noEvent(max(-m1_flow, 0) + max(m2_flow, 0))
+ "Mass flow rate from side B (port_b1, port_a2) to side A (port_a1, port_b2), sum over both flow paths; for an outer surface this is the flow from indoors to outdoors";
  IDEAS.Airflow.Multizone.Point_m_flow point_m_flow1(
  redeclare package Medium = Medium,
  dp_turbulent=dp_turbulent,
@@ -162,6 +167,7 @@ model CrackOrOperableFixedDoor
  final hB=hB,
  dp_turbulent=dp_turbulent,
  nCom=nCom,
+ CD=CDOpe,
  wOpe=wOpe,
  hOpe=hOpe,
  vZer=MFtrans/(rho_default*doo.wOpe*doo.hOpe)/1000)
@@ -255,9 +261,30 @@ Furthermore, this large opening model can be configured to to be operable.
 for <code>interZonalAirFlowType=</code><b><code>None</code></b> 
 the model can not be used.
 </p>
+<p>
+The output <code>mAB_flow</code> is the mass flow rate from side A
+(<code>port_a1</code> and <code>port_b2</code>) to side B
+(<code>port_b1</code> and <code>port_a2</code>),
+and the variable <code>mBA_flow</code> is the mass flow rate in the opposite direction.
+Both are the sum over the two flow paths of the flow in that direction only,
+<code>mAB_flow = max(m1_flow, 0) + max(-m2_flow, 0)</code> and
+<code>mBA_flow = max(-m1_flow, 0) + max(m2_flow, 0)</code>,
+so they are never negative and their difference is the net mass flow rate from A to B.
+When the model is used in an outer surface of
+<a href=\"IDEAS.Buildings.Components\">IDEAS.Buildings.Components</a>,
+side A is outdoors and side B is the zone,
+such that <code>mAB_flow</code> is the flow from outdoors to indoors.
+</p>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 3, 2026, by Klaas De Jonge:<br/>
+Added output <code>mAB_flow</code> and variable <code>mBA_flow</code>
+for the mass flow rate per direction, summed over both flow paths.<br/>
+Passed <code>CDOpe</code> to the discharge coefficient of the open door,
+which used the default of 0.65 before. This changes the flow through the open door.
+</li>
 <li>
 August 13, 2025, by Klaas De Jonge:<br>
 Added documentation and cleaned up conditional statements, 
