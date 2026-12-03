@@ -1,0 +1,3 @@
+simulateModel("IDEAS.Buildings.Validation.Tests.OutdoorAirInflow", stopTime=3, outputInterval=0.01, method="dassl", tolerance=1e-06, resultFile="OutdoorAirInflow");
+createPlot(id=1, position={0, 0, 1000, 800}, y={"sim.mWinIn_flow", "mWinInExp_flow", "sim.mWalIn_flow", "mWalInExp_flow", "sim.mTriVenIn_flow", "mTriVenInExp_flow"}, grid=true, colors={{28,108,200}, {238,46,47}, {0,140,72}, {217,67,180}, {162,29,33}, {244,125,35}}, displayUnits={"kg/s", "kg/s", "kg/s", "kg/s", "kg/s", "kg/s"});
+createPlot(id=1, position={0, 0, 1000, 800}, y={"errWin", "errWal", "errTriVen", "errSum"}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}, {0,140,72}, {217,67,180}});

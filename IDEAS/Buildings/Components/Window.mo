@@ -25,7 +25,7 @@ model Window "Multipane window"
       dT_nom_air=5,
       linIntCon=true,
       checkCoatings=glazing.checkLowPerformanceGlazing),
-    setArea(A=A*nWin),
+    setArea(A=A*nWin, mWinIn_flow=nWin*mIn_flow_internal, mTriVenIn_flow=nWin*mTriVenIn_flow_internal),
     hRelSurfBot_a=if IDEAS.Utilities.Math.Functions.isAngle(incInt, IDEAS.Types.Tilt.Ceiling) then hzone_a elseif IDEAS.Utilities.Math.Functions.isAngle(incInt, IDEAS.Types.Tilt.Floor) then 0 else
                                                                                                                                                                                               (hzone_a - hVertical)/2,
     hVertical=if IDEAS.Utilities.Math.Functions.isAngle(incInt, IDEAS.Types.Tilt.Floor) or IDEAS.Utilities.Math.Functions.isAngle(incInt, IDEAS.Types.Tilt.Ceiling) then 0 else hWin,
@@ -200,6 +200,11 @@ model Window "Multipane window"
   "Flow through trickle-vent outwards relative to propsBus_a";
 
 protected
+  Modelica.Blocks.Interfaces.RealOutput mTriVenIn_flow_internal(final quantity="MassFlowRate", final unit="kg/s")
+    "Mass flow rate of outdoor air entering through the trickle vent of one window (not multiplied by nWin), zero if there is no trickle vent";
+  Modelica.Blocks.Sources.RealExpression mTriVenIn_flow_exp(y=noEvent(max(trickleVent.m_flow, 0)))
+    if use_trickle_vent and sim.interZonalAirFlowType <> IDEAS.BoundaryConditions.Types.InterZonalAirFlow.None
+    "Mass flow rate of outdoor air entering through the trickle vent, removed together with the trickle vent";
   Airflow.Multizone.MediumColumnReversible col_trickle(redeclare package Medium
       = Medium, h=hTrickleVent - (hzone_a/2)) if use_trickle_vent and sim.interZonalAirFlowType
      == IDEAS.BoundaryConditions.Types.InterZonalAirFlow.TwoPorts
@@ -359,6 +364,10 @@ equation
   connect(shaType.hForcedConExt, radSolData.hForcedConExt) annotation (
     Line(points={{-68.5,-32.7043},{-76,-32.7043},{-76,-62.2},{-79.4,-62.2}},
                                                                     color = {0, 0, 127}));
+  connect(mTriVenIn_flow_exp.y, mTriVenIn_flow_internal);
+  if not (use_trickle_vent and sim.interZonalAirFlowType <> IDEAS.BoundaryConditions.Types.InterZonalAirFlow.None) then
+    mTriVenIn_flow_internal = 0;
+  end if;
   connect(trickleVent.y, y_trickleVent) annotation (
     Line(points={{36,-92},{36,-106},{30,-106},{30,-120}},
                                            color = {0, 0, 127}));
@@ -466,6 +475,12 @@ IDEAS.Buildings.Components.Validations.WindowEN673</a>
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 3, 2026, by Klaas De Jonge:<br/>
+The mass flow rates of outdoor air entering through the window and through its trickle vent
+are now passed on to the <code>SimInfoManager</code>,
+for its outputs <code>mWinIn_flow</code> and <code>mTriVenIn_flow</code>.
+</li>
 <li>
 August 18, 2025, by Klaas De Jonge:<br/>
 Changed <code>inc</code> to <code>incInt</code> where necessary.

@@ -16,6 +16,7 @@ Case950
 Case950FF
 ConvectionVerification
 EnergyConservationValidation
+OutdoorAirInflow
 SolarBusValidation
 ViewFactorVerification
 ZoneTemplateVerification
