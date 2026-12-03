@@ -1,0 +1,4 @@
+simulateModel("IDEAS.Airflow.Multizone.Validation.CrackOrOperableDoorFlowDirection", stopTime=1, outputInterval=0.01, method="dassl", tolerance=1e-06, resultFile="CrackOrOperableDoorFlowDirection");
+createPlot(id=1, position={0, 0, 1000, 800}, y={"cra.mAB_flow", "mABExp_flow", "cra.mBA_flow", "mBAExp_flow"}, grid=true, colors={{28,108,200}, {238,46,47}, {0,140,72}, {217,67,180}}, displayUnits={"kg/s", "kg/s", "kg/s", "kg/s"});
+createPlot(id=1, position={0, 0, 1000, 800}, y={"dp"}, grid=true, subPlot=2, colors={{28,108,200}}, displayUnits={"Pa"});
+createPlot(id=1, position={0, 0, 1000, 800}, y={"dooFix.mAB_flow", "dooFix.doo.mAB_flow", "dooFix.mBA_flow", "dooFix.doo.mBA_flow"}, grid=true, subPlot=3, colors={{28,108,200}, {238,46,47}, {0,140,72}, {217,67,180}}, displayUnits={"kg/s", "kg/s", "kg/s", "kg/s"});
