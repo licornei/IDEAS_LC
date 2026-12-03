@@ -181,6 +181,21 @@ In this implementation, larger openings (e.g. open doors in internal walls or op
 are represented by the <code>IDEAS.Airflow.Multizone.DoorDiscretizedOperable</code> class. 
 It is important to set the parameters <code>hFloor</code> and <code>hZone</code> correctly at zone level.
 </p>
+<h5>Outdoor air inflow</h5>
+<p>
+The outputs <code>mWinIn_flow</code>, <code>mWalIn_flow</code> and <code>mTriVenIn_flow</code>
+are the mass flow rates of outdoor air that enter the building
+through all <code>Window</code> components, through all <code>OuterWall</code> components
+and through the trickle vents of all <code>Window</code> components, respectively.
+For each surface, only the flow from outdoors to the zone is counted
+and summed over its flow paths, so the outputs are never negative and
+air that leaves the building through another flow path is not subtracted.
+<code>mWinIn_flow</code> includes the air leakage and the flow through the opened window,
+but not the flow through the trickle vent, which <code>mTriVenIn_flow</code> reports separately.
+Both window outputs are multiplied by <code>nWin</code>.
+All three outputs are zero when <code>interzonalAirFlowType=None</code>,
+because the air infiltration is then not modelled at the surfaces.
+</p>
 <h5>Wind speed</h5>
 <p>
 The wind pressure depends on the wind speed, but this one is typically measured at a meteorological station.
@@ -275,6 +290,10 @@ Proceedings of Building Simulation 2021: 17th Conference Of IBPSA. Bruges, Belgi
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 3, 2026, by Klaas De Jonge:<br/>
+Documented the outputs <code>mWinIn_flow</code>, <code>mWalIn_flow</code> and <code>mTriVenIn_flow</code>.
+</li>
 <li>
 July 10, 2025, by Klaas De Jonge:<br/>
 Update the interzonal airflow documentation.

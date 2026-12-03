@@ -128,6 +128,8 @@ partial model PartialSurface "Partial model for building envelope component"
 
 protected
   parameter Boolean add_door = true "Option to disable crackOrOperableDoor";
+  Modelica.Blocks.Interfaces.RealOutput mIn_flow_internal(final quantity="MassFlowRate", final unit="kg/s")
+    "Mass flow rate through crackOrOperableDoor towards propsBus_a for one surface (not multiplied by nWin), zero if crackOrOperableDoor is removed";
   final parameter Modelica.Units.SI.Angle aziInt=
     if aziOpt==5
     then azi
@@ -260,6 +262,10 @@ equation
       color={255,204,51},
       thickness=0.5));
    connect(setArea.areaPort, sim.areaPort);
+  connect(crackOrOperableDoor.mAB_flow, mIn_flow_internal);
+  if not (add_door and sim.interZonalAirFlowType <> IDEAS.BoundaryConditions.Types.InterZonalAirFlow.None) then
+    mIn_flow_internal = 0;
+  end if;
   connect(q50_zone.q50_zone, propsBusInt.q50_zone) annotation (Line(points={{79.4,
           -43},{79.4,-44},{56.09,-44},{56.09,19.91}}, color={0,0,127}));
   connect(setArea.use_custom_n50, propsBusInt.use_custom_n50) annotation (Line(points={{79.4,
@@ -291,6 +297,12 @@ equation
     Icon(coordinateSystem(preserveAspectRatio = false, extent = {{-50, -100}, {50, 100}})),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 3, 2026, by Klaas De Jonge:<br/>
+Added protected connector <code>mIn_flow_internal</code> with the mass flow rate
+through <code>crackOrOperableDoor</code> towards <code>propsBus_a</code>,
+which outer walls and windows pass on to the <code>SimInfoManager</code>.
+</li>
 <li>
 August 18, 2025, by Klaas De Jonge:<br/>
 Changed <code>inc</code> to <code>incInt</code> where nececarry.

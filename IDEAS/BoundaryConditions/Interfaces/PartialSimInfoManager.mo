@@ -240,6 +240,15 @@ partial model PartialSimInfoManager
   Buildings.Components.Interfaces.AreaPort areaPort
     "Port for summing surface areas of all surfaces"
     annotation (Placement(transformation(extent={{70,-110},{90,-90}})));
+  Modelica.Blocks.Interfaces.RealOutput mWinIn_flow(final quantity="MassFlowRate", final unit="kg/s") = areaPort.mWinIn_flow_tot
+    "Mass flow rate of outdoor air entering the building through all windows, zero if interZonalAirFlowType is None"
+    annotation (Placement(transformation(extent={{100,-50},{120,-30}})));
+  Modelica.Blocks.Interfaces.RealOutput mWalIn_flow(final quantity="MassFlowRate", final unit="kg/s") = areaPort.mWalIn_flow_tot
+    "Mass flow rate of outdoor air entering the building through all outer walls, zero if interZonalAirFlowType is None"
+    annotation (Placement(transformation(extent={{100,-80},{120,-60}})));
+  Modelica.Blocks.Interfaces.RealOutput mTriVenIn_flow(final quantity="MassFlowRate", final unit="kg/s") = areaPort.mTriVenIn_flow_tot
+    "Mass flow rate of outdoor air entering the building through all trickle vents, zero if interZonalAirFlowType is None"
+    annotation (Placement(transformation(extent={{100,-110},{120,-90}})));
 
   Modelica.Blocks.Routing.RealPassThrough alt "Altitude"
     annotation (Placement(transformation(extent={{-86,-22},{-78,-14}})));
@@ -312,6 +321,9 @@ equation
   areaPort.A_tot + areaPort.A = 0;
   areaPort.V50_cust+areaPort.v50=0;
   areaPort.A_def_tot+areaPort.A_def=0;
+  areaPort.mWinIn_flow_tot+areaPort.mWinIn_flow=0;
+  areaPort.mWalIn_flow_tot+areaPort.mWalIn_flow=0;
+  areaPort.mTriVenIn_flow_tot+areaPort.mTriVenIn_flow=0;
 
 
   if strictConservationOfEnergy and computeConservationOfEnergy then
@@ -600,6 +612,12 @@ equation
     Documentation(info="<html>
 </html>", revisions="<html>
 <ul>
+<li>
+December 3, 2026, by Klaas De Jonge:<br/>
+Added outputs <code>mWinIn_flow</code>, <code>mWalIn_flow</code> and <code>mTriVenIn_flow</code>
+for the mass flow rate of outdoor air entering the building
+through all windows, all outer walls and all trickle vents.
+</li>
 <li>
 July 9, 2025, by Jelger Jansen:<br/>
 Update wind speed modifier calculation according to ASHRAE2005 and change the default local terrain type to unshielded.

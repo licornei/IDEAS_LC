@@ -1,7 +1,7 @@
 within IDEAS.Buildings.Components;
 model OuterWall "Opaque building envelope construction"
    extends IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface(
-     setArea(A=A),
+     setArea(A=A, mWalIn_flow=mIn_flow_internal),
      final nWin=1,
      dT_nominal_a=-3,
      final QTra_design(fixed=false));
@@ -303,6 +303,11 @@ The correct shading parameter values should then be passed through the redeclara
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 3, 2026, by Klaas De Jonge:<br/>
+The mass flow rate of outdoor air entering through the wall is now passed on to
+the <code>SimInfoManager</code>, for its output <code>mWalIn_flow</code>.
+</li>
 <li>
 August 18, 2025, by Klaas De Jonge:<br/>
 Changed inc to incInt where nececarry.
