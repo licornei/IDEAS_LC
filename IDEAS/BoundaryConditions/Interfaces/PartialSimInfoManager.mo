@@ -141,8 +141,9 @@ partial model PartialSimInfoManager
 
   final parameter Integer numIncAndAziInBus = size(incAndAziInBus,1)
     "Number of pre-computed azimuth";
-  final parameter Modelica.Units.SI.Temperature Tdes=-8 + 273.15
-    "design outdoor temperature";
+  parameter Modelica.Units.SI.Temperature Tdes=-8 + 273.15
+    "Design outdoor temperature, used for the design heat load of the zones"
+    annotation (Dialog(group="Design heat load", tab="Advanced"));
   final parameter Modelica.Units.SI.Temperature TdesGround=10 + 273.15
     "design ground temperature";
   final parameter Boolean linearise=lineariseDymola or lineariseJModelica
@@ -612,6 +613,11 @@ equation
     Documentation(info="<html>
 </html>", revisions="<html>
 <ul>
+<li>
+December 3, 2026, by Merel Decleyre:<br/>
+Made <code>Tdes</code> a non-final parameter, so it can be set for the location of the weather file.
+The default value is unchanged.
+</li>
 <li>
 December 3, 2026, by Klaas De Jonge:<br/>
 Added outputs <code>mWinIn_flow</code>, <code>mWalIn_flow</code> and <code>mTriVenIn_flow</code>
